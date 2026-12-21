@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>News Remix · case study · Isabelle Meehan</title>
+<meta name="description" content="A news reader that finds fresh stories in chosen categories, rates every source, marks paywalls, and flags AI-generated, tampered or imitation-site news before you click.">
+<meta property="og:title" content="News Remix · case study · Isabelle Meehan">
+<meta property="og:description" content="A news reader that finds fresh stories in chosen categories, rates every source, marks paywalls, and flags AI-generated, tampered or imitation-site news before you click.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">isabelle<span>@</span>portfolio</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../index.html">~/</a>
+      <a href="../index.html#experience">experience</a>
+      <a href="../index.html#projects" aria-current="page">projects</a>
+      <a href="../how-i-work.html">how-i-work</a>
+      <a href="../resume.html">resume</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap">
+  <p class="crumbs"><a href="../index.html#projects">projects</a> / news-remix</p>
+  <header class="case-head">
+    <p class="eyebrow">Case study · 03</p>
+    <h1>News Remix</h1>
+    <p class="lede">A news reader that finds fresh stories in chosen categories, rates every source, marks paywalls, and flags AI-generated, tampered or imitation-site news before you click.</p>
+    <div class="case-meta"><span class="status live">Open source</span><ul class="tags" aria-label="Stack"><li>Python</li><li>Streamlit</li><li>RSS</li><li>pytest</li><li>Prompt-injection detection</li></ul></div>
+    <div class="cta"><a class="btn primary" href="https://news-remix.streamlit.app">Live demo</a><a class="btn" href="https://github.com/isabellemeehan/isabellemeehan.github.io/tree/main/src/news-remix">View code</a></div>
+  </header>
+  <div class="case">
+    <nav class="toc" aria-label="On this page"><ol><li><a href="#the-problem">The problem</a></li><li><a href="#constraints">Constraints</a></li><li><a href="#what-i-built">What I built</a></li><li><a href="#key-decisions-and-trade-offs">Key decisions and trade-offs</a></li><li><a href="#how-i-know-it-works">How I know it works</a></li><li><a href="#outcome">Outcome</a></li><li><a href="#what-i-would-do-next">What I would do next</a></li></ol></nav>
+    <article><section id="the-problem"><h2><span class="n">01</span>The problem</h2><p>Finding news on a niche topic means wading through paywalls, unfamiliar outlets and a growing amount of auto-generated content. A reader can't tell at a glance which stories are free, which sources are reliable, or whether an article was written by a chatbot and published without anyone checking.</p></section><section id="constraints"><h2><span class="n">02</span>Constraints</h2><ul><li><strong>Untrusted input everywhere.</strong> Every headline and summary comes from the open web and has to be treated as data, never as code or instructions.</li><li><strong>Publishers block automated readers.</strong> Some feeds refuse requests, so the app needs a fallback that still respects publishers.</li><li><strong>Non-technical users.</strong> It has to run with a double-click locally and be hosted for free.</li><li><strong>No accounts.</strong> Preferences and followed stories should persist without a server-side database.</li></ul></section><section id="what-i-built"><h2><span class="n">03</span>What I built</h2><p>A Python and Streamlit app that pulls stories from RSS feeds (the publisher-approved way for apps to read headlines) for chosen categories, such as women's health advancements, odd news and scientific advancements, and shows each with its source rating, paywall status and any red flags.</p><ul><li><strong>Source vetting.</strong> A registry of rated outlets with paywall types and plain-language disclaimers; unknown outlets are marked "not vetted" and checked for warning signs.</li><li><strong>Safety checks.</strong> Flags chatbot leftovers ("As an AI language model"), hidden instructions aimed at AI tools (prompt injection, which also hides that story's summary), lookalike domains such as <code>reuterss.com</code>, throwaway domain endings, raw IP addresses and a user blocklist. Invisible and text-direction characters are stripped, and only plain http and https links open.</li><li><strong>Hardened inputs.</strong> Text and stories loaded from a shared link are escaped and re-checked, so a crafted link can't plant fake stories, outside links or tracking images. The paywall check only visits vetted outlets, refuses private, loopback and cloud metadata addresses, and checks every redirect.</li><li><strong>Feed fallback.</strong> When a publisher blocks its feed, the app falls back to a site search through Google News.</li><li><strong>Personal tools.</strong> A keyword tab with any, all and exclude matching; favorite and hidden sources; a stories-by-source chart for the last 7 days; and Follow Along, which tracks a story and counts newer coverage that shares at least two of its key words.</li></ul></section><section id="key-decisions-and-trade-offs"><h2><span class="n">04</span>Key decisions and trade-offs</h2>
+<div class="decision"><h3>No AI model in the app</h3><p><span class="label">chose</span>Deterministic checks and a curated source registry.</p><p><span class="label">rejected</span>An LLM summarizer, which would give planted instructions in news text something to take over.</p><p><span class="label">cost</span>No generated summaries, in exchange for an app that prompt injection cannot hijack.</p></div>
+<div class="decision"><h3>RSS first, search as a fallback</h3><p><span class="label">chose</span>Publisher feeds, falling back to a site search only when a feed is blocked.</p><p><span class="label">rejected</span>Scraping article pages or logging in behind paywalls.</p><p><span class="label">cost</span>Shorter summaries, in exchange for staying within what publishers allow.</p></div>
+<div class="decision"><h3>State in the page address, not a database</h3><p><span class="label">chose</span>Keywords, source preferences and followed stories compressed into the URL, so a bookmark keeps them.</p><p><span class="label">rejected</span>User accounts and a hosted database.</p><p><span class="label">cost</span>Long URLs and a cap of 25 followed stories, in exchange for zero personal data stored anywhere.</p></div></section><section id="how-i-know-it-works"><h2><span class="n">05</span>How I know it works</h2><p>A pytest suite of 40 test cases runs against offline feed fixtures, so results don't depend on today's news. It covers source ratings and paywall detection, dropping old and duplicate stories, risky domain endings, lookalike domains (and no false positives on real outlets), chatbot leftovers, quarantining prompt-injection summaries, invisible character removal, keyword filters and exclusions, blocklists, safe-link checks, the blocked-feed fallback, Follow Along's key terms and update counting, and the shared-link and paywall-check safeguards.</p></section><section id="outcome"><h2><span class="n">06</span>Outcome</h2><p>A working news reader that runs locally with a double-click on Windows, Mac or Linux and deploys free on Streamlit Community Cloud straight from GitHub. <a href="https://news-remix.streamlit.app">Try the live app</a>, or read the MIT-licensed <a href="../src/news-remix/README.md">source code</a> included with this portfolio.</p></section><section id="what-i-would-do-next"><h2><span class="n">07</span>What I would do next</h2><ul><li>Record a short demo.</li><li>Measure the red-flag checks against a labelled set of real and auto-generated articles.</li><li>Let users add their own categories from the app instead of editing a file.</li></ul></section>
+      <p class="small muted">Next case study: <a href="valkyrior.html">Valkyrior →</a></p>
+    </article>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Isabelle Meehan. Static site, no trackers, no cookies.</span>
+    <span><a href="../index.html#contact">Contact</a> · <a href="../resume.html">Resume</a></span>
+  </div>
+</footer>
+</body>
+</html>

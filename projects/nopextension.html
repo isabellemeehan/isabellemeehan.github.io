@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>NOPExtension · case study · Isabelle Meehan</title>
+<meta name="description" content="Nixes Optional cookies, Protection Extension: a Chrome and Firefox extension that automatically rejects cookie pop-ups, blocks known trackers and strips third-party cookies, with nothing leaving the browser.">
+<meta property="og:title" content="NOPExtension · case study · Isabelle Meehan">
+<meta property="og:description" content="Nixes Optional cookies, Protection Extension: a Chrome and Firefox extension that automatically rejects cookie pop-ups, blocks known trackers and strips third-party cookies, with nothing leaving the browser.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">isabelle<span>@</span>portfolio</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../index.html">~/</a>
+      <a href="../index.html#experience">experience</a>
+      <a href="../index.html#projects" aria-current="page">projects</a>
+      <a href="../how-i-work.html">how-i-work</a>
+      <a href="../resume.html">resume</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap">
+  <p class="crumbs"><a href="../index.html#projects">projects</a> / nopextension</p>
+  <header class="case-head">
+    <p class="eyebrow">Case study · 02</p>
+    <h1>NOPExtension</h1>
+    <p class="lede">Nixes Optional cookies, Protection Extension: a Chrome and Firefox extension that automatically rejects cookie pop-ups, blocks known trackers and strips third-party cookies, with nothing leaving the browser.</p>
+    <div class="case-meta"><span class="status live">Open source</span><ul class="tags" aria-label="Stack"><li>JavaScript</li><li>Manifest V3</li><li>declarativeNetRequest</li><li>Playwright</li><li>GitHub Actions</li></ul></div>
+    <div class="cta"><span class="btn" aria-disabled="true">Demo · coming soon</span><a class="btn" href="https://github.com/isabellemeehan/isabellemeehan.github.io/tree/main/src/nopextension">View code</a></div>
+  </header>
+  <div class="case">
+    <nav class="toc" aria-label="On this page"><ol><li><a href="#the-problem">The problem</a></li><li><a href="#constraints">Constraints</a></li><li><a href="#what-i-built">What I built</a></li><li><a href="#key-decisions-and-trade-offs">Key decisions and trade-offs</a></li><li><a href="#how-i-know-it-works">How I know it works</a></li><li><a href="#outcome">Outcome</a></li><li><a href="#what-i-would-do-next">What I would do next</a></li></ol></nav>
+    <article><section id="the-problem"><h2><span class="n">01</span>The problem</h2><p>Almost every website opens with a cookie pop-up, and the easy button is always "Accept all". Most people click it to get to the page, and in doing so agree to be tracked across the web by dozens of companies they have never heard of.</p></section><section id="constraints"><h2><span class="n">02</span>Constraints</h2><ul><li><strong>Never accept by mistake.</strong> A tool that occasionally clicks "Accept" does more harm than no tool.</li><li><strong>Thousands of different pop-ups.</strong> Every consent platform builds its banner differently, and many take several steps to reject.</li><li><strong>Don't break sites.</strong> Log-ins and shopping baskets rely on a site's own cookies.</li><li><strong>Private by design.</strong> No account, no server, no analytics, and the extension should not even see browsing traffic.</li></ul></section><section id="what-i-built"><h2><span class="n">03</span>What I built</h2><figure class="diagram"><img src="../assets/img/nopextension-before-after.webp" width="1400" height="465" alt="Before and after: without NOPExtension a news page shows a cookie pop-up; with it the page is clean and the extension reports the pop-up was rejected." loading="lazy"><figcaption>The same demo page without and with the extension.</figcaption></figure><p>A Manifest V3 extension for Chrome, Edge, Brave and Firefox that works in three layers, so anything that gets past one is caught by the next:</p><ul><li><strong>Pop-up layer.</strong> A content script runs DuckDuckGo's Autoconsent engine and its 2,000+ rules to find a consent platform's banner and click through its reject path, hiding the banner so it doesn't flash. For unknown banners, a text heuristic looks for a reject button and leaves the banner alone if it can't find one.</li><li><strong>Tracker layer.</strong> A curated list of about 80 ad and analytics domains is compiled at build time into a <code>declarativeNetRequest</code> ruleset, so the browser itself blocks them.</li><li><strong>Cookie layer.</strong> A second ruleset strips <code>Cookie</code> and <code>Set-Cookie</code> headers from third-party requests, so embedded services can't recognize someone across sites.</li></ul></section><section id="key-decisions-and-trade-offs"><h2><span class="n">04</span>Key decisions and trade-offs</h2>
+<div class="decision"><h3>Browser-enforced rules instead of inspecting traffic</h3><p><span class="label">chose</span><code>declarativeNetRequest</code> rulesets generated at build time.</p><p><span class="label">rejected</span>Intercepting requests in the extension, which would mean the extension sees every URL a person visits.</p><p><span class="label">cost</span>Less flexibility per request, in exchange for a privacy guarantee that holds by construction.</p></div>
+<div class="decision"><h3>Use a maintained rule library, not hand-written rules</h3><p><span class="label">chose</span>DuckDuckGo's Autoconsent engine, refreshed with <code>npm run update-rules</code>.</p><p><span class="label">rejected</span>Writing my own per-platform rules, which go stale as banners change every week.</p><p><span class="label">cost</span>A third-party dependency under MPL 2.0, documented in the notices file.</p></div>
+<div class="decision"><h3>Fail safe on unknown pop-ups</h3><p><span class="label">chose</span>Only ever press a button classified as "reject"; otherwise do nothing.</p><p><span class="label">rejected</span>Closing or hiding unknown banners, which can count as consent on some sites.</p></div>
+<div class="decision"><h3>Block third-party cookies, keep first-party ones</h3><p><span class="label">chose</span>Strip cookie headers only on cross-site requests, the same protection Safari gives by default.</p><p><span class="label">rejected</span>Blocking all cookies, which breaks log-ins and baskets.</p></div></section><section id="how-i-know-it-works"><h2><span class="n">05</span>How I know it works</h2><p>An end-to-end Playwright suite builds the extension, loads it into a real Chromium browser and checks it against local test pages, with no internet needed. It runs on every push with GitHub Actions. The suite verifies that:</p><ul><li>a known consent platform (CookieYes) gets "Reject All" clicked</li><li>an unknown, home-made pop-up gets "Reject all" clicked, not "Accept"</li><li>Google Analytics and the Meta Pixel are blocked while an ordinary third-party script still loads</li><li>a third-party cookie is neither stored nor sent</li><li>the popup reports what happened, and pausing a site leaves its pop-up alone</li><li>a web page can't change settings or delete cookies by sending messages through the extension</li></ul><p>After a security review I hardened how the background script handles messages: only the extension's own popup can change settings or delete cookies, every setting and site name is type-checked before it is saved, and the content script can only trigger the fixed, bundled pop-up snippets.</p></section><section id="outcome"><h2><span class="n">06</span>Outcome</h2><p>A working extension for Chromium browsers and Firefox (desktop and Android) with one-click controls: see what happened on the current site, pause it per site, toggle each layer, or delete a site's cookies. Settings and counters stay on the device. The <a href="https://github.com/isabellemeehan/isabellemeehan.github.io/tree/main/src/nopextension">source code</a> is included with this portfolio.</p></section><section id="what-i-would-do-next"><h2><span class="n">07</span>What I would do next</h2><ul><li>Publish to the Chrome Web Store and Firefox Add-ons, with a privacy policy that states nothing is collected.</li><li>Measure the reject rate on a sample of popular sites and track the misses as test cases.</li><li>Automate rule updates with a scheduled GitHub Action that opens a pull request.</li></ul></section>
+      <p class="small muted">Next case study: <a href="news-remix.html">News Remix →</a></p>
+    </article>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Isabelle Meehan. Static site, no trackers, no cookies.</span>
+    <span><a href="../index.html#contact">Contact</a> · <a href="../resume.html">Resume</a></span>
+  </div>
+</footer>
+</body>
+</html>

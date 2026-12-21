@@ -1,0 +1,78 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Valkyrior · case study · Isabelle Meehan</title>
+<meta name="description" content="A local-first privacy toolkit: it redacts sensitive data in your files on your own device so the AI only sees anonymized text, then finds where your details are listed on data broker sites and helps you request removal.">
+<meta property="og:title" content="Valkyrior · case study · Isabelle Meehan">
+<meta property="og:description" content="A local-first privacy toolkit: it redacts sensitive data in your files on your own device so the AI only sees anonymized text, then finds where your details are listed on data broker sites and helps you request removal.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">isabelle<span>@</span>portfolio</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../index.html">~/</a>
+      <a href="../index.html#experience">experience</a>
+      <a href="../index.html#projects" aria-current="page">projects</a>
+      <a href="../how-i-work.html">how-i-work</a>
+      <a href="../resume.html">resume</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap">
+  <p class="crumbs"><a href="../index.html#projects">projects</a> / valkyrior</p>
+  <header class="case-head">
+    <p class="eyebrow">Case study · 01</p>
+    <h1>Valkyrior</h1>
+    <p class="lede">A local-first privacy toolkit: it redacts sensitive data in your files on your own device so the AI only sees anonymized text, then finds where your details are listed on data broker sites and helps you request removal.</p>
+    <div class="case-meta"><span class="status">In progress</span><ul class="tags" aria-label="Stack"><li>TypeScript</li><li>React</li><li>Vite</li><li>BERT NER</li><li>WebCrypto</li><li>SMTP</li><li>Playwright</li></ul></div>
+    <div class="cta"><span class="btn" aria-disabled="true">Demo · coming soon</span><span class="btn" aria-disabled="true">Code · coming soon</span></div>
+  </header>
+  <div class="case">
+    <nav class="toc" aria-label="On this page"><ol><li><a href="#the-problem">The problem</a></li><li><a href="#constraints">Constraints</a></li><li><a href="#what-i-built">What I built</a></li><li><a href="#key-decisions-and-trade-offs">Key decisions and trade-offs</a></li><li><a href="#how-i-know-it-works">How I know it works</a></li><li><a href="#outcome">Outcome</a></li><li><a href="#what-i-would-do-next">What I would do next</a></li></ol></nav>
+    <article><section id="the-problem"><h2><span class="n">01</span>The problem</h2><p>People are asked to hand sensitive documents (tax forms, IDs, medical letters) to AI tools to get help with them, and in doing so give a third party their most private data. Valkyrior lets someone get AI help with those documents without the raw personal details ever leaving their device.</p><p>The same people are also listed on dozens of data broker sites that sell their name, address and relatives to anyone who searches. Removing those listings by hand means finding each site, following its own opt-out steps, and checking months later that the listing hasn't come back.</p></section><section id="constraints"><h2><span class="n">02</span>Constraints</h2><ul><li><strong>Privacy is the product.</strong> Any design that sends raw text to a server breaks the core promise.</li><li><strong>Messy inputs.</strong> Real documents arrive as PDFs, Word files, photos and ZIP archives.</li><li><strong>Runs in a browser.</strong> No install step, modest hardware, and a large model has to load acceptably.</li><li><strong>Security reviewers will look.</strong> A security tool has to survive a hostile read of its own code.</li><li><strong>Defensive only.</strong> The exposure scan must work only on identifiers the user has verified as their own, never as a way to look up someone else.</li><li><strong>Honest wording.</strong> A removal is "requested" or "no longer listed", never "deleted".</li></ul></section><section id="what-i-built"><h2><span class="n">03</span>What I built</h2>
+<figure class="diagram">
+<svg viewBox="0 0 640 210" role="img" aria-label="Architecture: files are parsed and anonymized in the browser; only anonymized text reaches the assistant; originals stay in an encrypted local vault.">
+  <defs><marker id="ar" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="currentColor"/></marker></defs>
+  <g font-family="ui-monospace, Menlo, monospace" font-size="12" fill="currentColor" stroke="currentColor">
+    <rect x="8" y="20" width="460" height="180" rx="10" fill="none" stroke-dasharray="4 4" opacity=".45"/>
+    <text x="20" y="40" stroke="none" opacity=".7">device boundary · no network egress</text>
+    <rect x="24" y="64" width="110" height="46" rx="7" fill="none"/><text x="40" y="92" stroke="none">Files in</text>
+    <rect x="168" y="64" width="130" height="46" rx="7" fill="none"/><text x="180" y="84" stroke="none">Parse</text><text x="180" y="100" stroke="none" opacity=".7" font-size="10.5">PDF·DOCX·IMG·ZIP</text>
+    <rect x="332" y="64" width="120" height="46" rx="7" fill="none"/><text x="344" y="84" stroke="none">Anonymize</text><text x="344" y="100" stroke="none" opacity=".7" font-size="10.5">BERT NER + rules</text>
+    <rect x="332" y="138" width="120" height="46" rx="7" fill="none"/><text x="344" y="158" stroke="none">Vault</text><text x="344" y="174" stroke="none" opacity=".7" font-size="10.5">encrypted, local</text>
+    <rect x="504" y="64" width="124" height="46" rx="7" fill="none"/><text x="516" y="84" stroke="none">Assistant</text><text x="516" y="100" stroke="none" opacity=".7" font-size="10.5">sees tokens only</text>
+    <line x1="134" y1="87" x2="166" y2="87" marker-end="url(#ar)"/>
+    <line x1="298" y1="87" x2="330" y2="87" marker-end="url(#ar)"/>
+    <line x1="392" y1="110" x2="392" y2="136" marker-end="url(#ar)"/>
+    <line x1="452" y1="87" x2="502" y2="87" marker-end="url(#ar)"/>
+  </g>
+</svg>
+<figcaption>Anonymizer: raw text never crosses the device boundary. Only placeholder tokens reach the assistant.</figcaption>
+</figure><p>Files are parsed locally, then an on-device named-entity model plus deterministic rules replace names, addresses, phone numbers and account numbers with stable tokens. Originals go into an encrypted local vault. The assistant only ever receives the anonymized text, and a secret gate blocks anything that still looks like a credential.</p><h3>Exposure scan and removal requests</h3><ul><li><strong>Broker registry.</strong> 21 people-search and data broker sites, each with where to look, how to opt out (form, email or phone), what it asks for, how it confirms, sister sites one opt-out covers, and how soon listings tend to return. Entries are checked against a community-maintained opt-out list and flagged when stale.</li><li><strong>Guided scan.</strong> Opens each broker's results page for the user's own name, most important sites first, plus exact-name searches on Google, Bing and DuckDuckGo paired with the cities they listed. The user confirms what is really theirs.</li><li><strong>Tracker.</strong> Every site moves through not checked, found, removal requested, no longer listed or listed again, with history and a next action, including a reminder to recheck when a listing usually reappears.</li><li><strong>Local helper.</strong> An optional helper on 127.0.0.1 sends opt-out emails from an alias account to the address in the registry (never one from the request), at most once a day per site, through the secret gate. For web forms it opens the opt-out page in a separate browser profile and fills only name, city, state, opt-out email and listing link. It never fills birth dates, phone or ID numbers, never touches CAPTCHAs and never presses Submit.</li></ul></section><section id="key-decisions-and-trade-offs"><h2><span class="n">04</span>Key decisions and trade-offs</h2>
+<div class="decision"><h3>On-device name detection instead of a hosted API</h3><p><span class="label">chose</span>A pinned ~110 MB BERT NER model running in the browser.</p><p><span class="label">rejected</span>A hosted PII-detection API, because the product promise is that raw text never leaves the device.</p><p><span class="label">cost</span>A larger first download, handled with a one-time optional fetch verified against a SHA-256 lock file.</p></div>
+<div class="decision"><h3>Strict content security policy and no network egress</h3><p><span class="label">chose</span>A CSP that blocks outbound requests by default, plus pinned dependencies.</p><p><span class="label">rejected</span>Convenience CDNs and analytics.</p><p><span class="label">cost</span>More build setup, in exchange for a guarantee a reviewer can verify.</p></div>
+<div class="decision"><h3>Assist the user, don't automate submission</h3><p><span class="label">chose</span>Open and pre-fill opt-out forms, then let the person check and submit; send emails only to registry addresses, once a day per site.</p><p><span class="label">rejected</span>A fully automated removal bot, which would need CAPTCHA bypassing, more personal data and the user's trust that it never sends the wrong thing.</p><p><span class="label">cost</span>A few clicks per site, in exchange for the user staying in control of every request.</p></div>
+<div class="decision"><h3>Model plus rules, not model alone</h3><p><span class="label">chose</span>Deterministic patterns for structured identifiers (phones, SSNs, accounts) alongside the model for names and places.</p><p><span class="label">rejected</span>Relying on the model for everything, which misses formatted numbers and is harder to test.</p></div></section><section id="how-i-know-it-works"><h2><span class="n">05</span>How I know it works</h2><ul><li>Unit tests for each detector using fictional fixtures, run in CI with lint and type checks.</li><li>Security headers and CSP verified in the production build.</li><li>Exposure scan tests cover the registry (unique ids, https-only links, flagging entries not rechecked in 90 days), the full status lifecycle from found to listed again, refusing to proceed without confirmed ownership, refusing secrets in the user's details, opt-out emails that contain only the name and listing, and an exported request log that neutralizes spreadsheet formulas.</li></ul><p class="placeholder">Add detection precision and recall on a labelled sample set, and the failure cases found.</p></section><section id="outcome"><h2><span class="n">06</span>Outcome</h2><p>Parsing and anonymization for core file types work end to end, with an assistant that only sees anonymized text. The exposure scan covers 21 broker sites with a tracker, recheck reminders, automatic opt-out emails and a form filler.</p><p class="placeholder">Add a demo GIF and a link to the hosted demo using sample data only.</p></section><section id="what-i-would-do-next"><h2><span class="n">07</span>What I would do next</h2><ul><li>Finish broader file support and publish detection evals.</li><li>Ship a hosted demo with a sample vault and a sample broker scan, with email sending disabled.</li><li>Grow the broker registry and automate the staleness check against the community list.</li></ul></section>
+      <p class="small muted">Next case study: <a href="nopextension.html">NOPExtension →</a></p>
+    </article>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Isabelle Meehan. Static site, no trackers, no cookies.</span>
+    <span><a href="../index.html#contact">Contact</a> · <a href="../resume.html">Resume</a></span>
+  </div>
+</footer>
+</body>
+</html>

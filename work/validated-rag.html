@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>Validated agentic RAG · case study · Isabelle Meehan</title>
+<meta name="description" content="Case study: a validated agentic RAG application on Amazon Bedrock in a GxP-regulated environment.">
+<meta property="og:title" content="Validated agentic RAG · case study · Isabelle Meehan">
+<meta property="og:description" content="Case study: a validated agentic RAG application on Amazon Bedrock in a GxP-regulated environment.">
+<meta property="og:type" content="website">
+<link rel="icon" href="../assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="../index.html">isabelle<span>@</span>portfolio</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="../index.html">~/</a>
+      <a href="../index.html#experience" aria-current="page">experience</a>
+      <a href="../index.html#projects">projects</a>
+      <a href="../how-i-work.html">how-i-work</a>
+      <a href="../resume.html">resume</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap">
+  <p class="crumbs"><a href="../index.html#experience">experience</a> / validated-rag</p>
+  <header class="case-head">
+    <p class="eyebrow">Case study · professional work</p>
+    <h1>Validated agentic RAG on Amazon Bedrock</h1>
+    <p class="lede">Taking a production AI application in a regulated environment from prototype to validated production, and keeping it validated as models change.</p>
+    <div class="case-meta"><span class="status live">In production</span><ul class="tags" aria-label="Stack"><li>Amazon Bedrock</li><li>Agentic RAG</li><li>S3 knowledge base</li><li>Regression testing</li><li>GxP CSV</li></ul></div>
+    <p class="small muted">Described at a public level of detail. No client, study or proprietary data is shown.</p>
+  </header>
+  <div class="case">
+    <nav class="toc" aria-label="On this page"><ol><li><a href="#the-problem">The problem</a></li><li><a href="#constraints">Constraints</a></li><li><a href="#what-i-built">What I built</a></li><li><a href="#validation-and-release">Validation and release</a></li><li><a href="#outcome">Outcome</a></li><li><a href="#what-i-d-carry-to-the-next-project">What I'd carry to the next project</a></li></ol></nav>
+    <article><section id="the-problem"><h2><span class="n">01</span>The problem</h2><p>Preclinical study archival meant hours of manual effort every week by people whose time is expensive.</p></section><section id="constraints"><h2><span class="n">02</span>Constraints</h2><ul><li><strong>GxP.</strong> Anything used in production has to pass computer system validation, and stay validated as models change.</li><li><strong>Trust.</strong> Users must be able to see what the AI did and did not do, so a transparency statement ships with the output.</li><li><strong>No room for silent drift.</strong> A model upgrade cannot quietly change results.</li></ul></section><section id="what-i-built"><h2><span class="n">03</span>What I built</h2><p>An agentic retrieval-augmented generation application on Amazon Bedrock. Source documents are ingested from S3 into a knowledge base; the agent queries it and returns results in a fixed, reviewable output format. I owned it end to end: system prompt, knowledge base, output format and AI transparency statement.</p></section><section id="validation-and-release"><h2><span class="n">04</span>Validation and release</h2><p>The application was promoted through sandbox, validation and production environments. Every model change is regression-tested against the validated protocols before it can reach users, so the validated behaviour is protected rather than assumed.</p></section><section id="outcome"><h2><span class="n">05</span>Outcome</h2><p>About 25 hours a week of manual effort saved, and a validated production AI application that set the path for the proofs of concept that followed.</p></section><section id="what-i-d-carry-to-the-next-project"><h2><span class="n">06</span>What I'd carry to the next project</h2><ul><li>Agree on the output format and the transparency statement with the reviewers before tuning prompts.</li><li>Treat model upgrades like code changes: versioned, tested against a fixed suite, and released through environments.</li><li>Write the risk assessment and human-oversight rules with QA, not after them.</li></ul></section>
+      <p class="small muted">Back to <a href="../index.html#experience">professional experience</a> or see <a href="../index.html#projects">independent projects →</a></p>
+    </article>
+  </div>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Isabelle Meehan. Static site, no trackers, no cookies.</span>
+    <span><a href="../index.html#contact">Contact</a> · <a href="../resume.html">Resume</a></span>
+  </div>
+</footer>
+</body>
+</html>

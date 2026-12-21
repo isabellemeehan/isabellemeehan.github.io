@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; style-src 'self'; img-src 'self' data:; font-src 'self'; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
+<title>How I work · Isabelle Meehan</title>
+<meta name="description" content="How I deliver a project: discovery, scoping, shipping, evaluation, hardening and handover.">
+<meta property="og:title" content="How I work · Isabelle Meehan">
+<meta property="og:description" content="How I deliver a project: discovery, scoping, shipping, evaluation, hardening and handover.">
+<meta property="og:type" content="website">
+<link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+<link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+<a class="skip" href="#main">Skip to content</a>
+<header class="site-header">
+  <div class="wrap">
+    <a class="brand" href="index.html">isabelle<span>@</span>portfolio</a>
+    <nav class="nav" aria-label="Primary">
+      <a href="index.html">~/</a>
+      <a href="index.html#experience">experience</a>
+      <a href="index.html#projects">projects</a>
+      <a href="how-i-work.html" aria-current="page">how-i-work</a>
+      <a href="resume.html">resume</a>
+    </nav>
+  </div>
+</header>
+<main id="main">
+<div class="wrap">
+  <section class="hero tight-bottom">
+    <p class="eyebrow">How I work</p>
+    <h1>From first ask to everyday use</h1>
+    <p class="lede">How I take a team's problem from a vague ask to a tool they rely on. The rule behind every step: if it's not useful, I built it wrong. Every project on this site followed these steps, even when the first user was me.</p>
+  </section>
+  <section class="tight-top">
+    <ol class="steps">
+      <li><div><h3>Discover before building</h3><p>Sit with the person who has the problem. Write down what they do today, what it costs them, and what "done" means in their words. Turn that into a one-page scope with explicit non-goals. Subject-matter experts' time is usually the scarcest resource on a project, so I come to every session prepared.</p></div></li>
+      <li><div><h3>Map the constraints</h3><p>Data sensitivity, regulation, latency, budget, and the systems it must plug into. These decide the architecture more than the model does.</p></div></li>
+      <li><div><h3>Use AI where it makes sense, code where it doesn't</h3><p>Every project is different, so I choose between AI and traditional programming piece by piece. A model earns its place where judgment over messy language is needed; rules, SQL and plain code handle everything that can be deterministic. The test is always the same: the solution has to be scalable, cost-efficient and, most of all, effective.</p></div></li>
+      <li><div><h3>Ship a thin version in days</h3><p>Get a working end-to-end path in front of the user fast, with real (or realistic) data. Feedback is your friend: real reactions beat a perfect plan.</p></div></li>
+      <li><div><h3>Measure the AI, not just the code</h3><p>Build a small labelled evaluation set early. Track accuracy, refusal rate and failure cases (failure is a learning opportunity, so I write them down), and decide where a human or a rule should make the call instead of the model.</p></div></li>
+      <li><div><h3>Harden for trust</h3><p>Least-privilege access, no unnecessary data egress, pinned dependencies, CI with tests and type checks, and clear disclaimers where the stakes are high.</p></div></li>
+      <li><div><h3>Hand over cleanly</h3><p>A README that runs from a clean clone with one command, an architecture diagram, a short demo, and a "what I would do next" list the team can act on.</p></div></li>
+    </ol>
+  </section>
+  <section id="ai-output-standard" aria-labelledby="std-h">
+    <p class="eyebrow">My standard for AI output</p>
+    <h2 id="std-h">Every response earns trust the same way</h2>
+    <p class="muted">Every AI system I build is held to these rules, whether it drafts a report or answers a question about study data.</p>
+    <div class="standard">
+      <ol>
+        <li><h3>Cite the source</h3><p>Every factual claim points to the specific source or passage it came from.</p></li>
+        <li><h3>Separate sources from reasoning</h3><p>The response clearly separates what comes from the sources from the model's own reasoning.</p></li>
+        <li><h3>Flag uncertainty</h3><p>Anything the model is unsure of, or couldn't find, is flagged rather than guessed.</p></li>
+      </ol>
+      <p class="human"><b>And the human always spot-checks the citations before relying on them.</b></p>
+    </div>
+  </section>
+</div>
+</main>
+<footer class="site-footer">
+  <div class="wrap">
+    <span>© 2026 Isabelle Meehan. Static site, no trackers, no cookies.</span>
+    <span><a href="index.html#contact">Contact</a> · <a href="resume.html">Resume</a></span>
+  </div>
+</footer>
+</body>
+</html>

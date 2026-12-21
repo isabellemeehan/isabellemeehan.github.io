@@ -1,0 +1,8 @@
+# Sites to flag as untrustworthy wherever they appear, one per line.
+# Subdomains are covered too. Lines starting with # are ignored.
+#
+# Good places to find known AI content farms and fake news sites:
+#   NewsGuard's "AI Tracking Center" list of unreliable AI-generated news sites
+#   Media Bias/Fact Check's "Questionable sources" list
+#
+# example-fake-news.xyz
